@@ -28,7 +28,7 @@ public class UserService {
 
     private BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    public UserEntity register(UserDTO.RegisterInput user){
+    public UserDTO.RegisterOutput register(UserDTO.RegisterInput user){
         if (userRepository.existsByEmail(user.getEmail())){
             throw new EmailAlreadyExistsException("Email já registado no sistema");
         }
@@ -37,7 +37,14 @@ public class UserService {
         newUser.setPassword(encoder.encode(user.getPassword()));
         newUser.setEmail(user.getEmail());
         newUser.setUsername(user.getUsername());
-        return userRepository.save(newUser);
+        UserEntity saved = userRepository.save(newUser);
+
+        return UserDTO.RegisterOutput.builder()
+                .id(saved.getId())
+                .username(saved.getUsername())
+                .email(saved.getEmail())
+                .createdAt(saved.getCreatedAt() != null ? saved.getCreatedAt().toString() : null)
+                .build();
     }
 
     public UserDTO.LoginOutput verify(UserDTO.LoginInput user) {

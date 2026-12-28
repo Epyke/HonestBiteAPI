@@ -8,6 +8,16 @@ public class UserDTO {
     @Data
     @AllArgsConstructor
     @Builder
+    public static class RegisterOutput{
+        Long id;
+        String username;
+        String email;
+        String createdAt;
+    }
+
+    @Data
+    @AllArgsConstructor
+    @Builder
     public static class LoginInput{
         String email;
         String password;

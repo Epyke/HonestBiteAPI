@@ -28,7 +28,7 @@ Java 21 · Spring Boot 4 · Spring Security · Spring Data JPA · PostgreSQL 18 
 | GET | `/api/restaurants` | | List restaurants |
 | GET | `/api/restaurants/{id}` | | Details, schedule, reviews and menus |
 | GET | `/api/restaurants/search?name=&categoryId=` | | Search restaurants |
-| POST | `/api/restaurants` | | Create a restaurant (multipart: `data`, `coverImg`, `menus`) |
+| POST | `/api/restaurants` | ✔ | Create a restaurant (multipart: `data`, `coverImg`, `menus`) |
 | GET | `/api/categories` | | List categories |
 | POST | `/api/ratings` | ✔ | Rate a restaurant |
 | GET | `/api/favorites/user/{userId}` | ✔ | List a user's favourites |
